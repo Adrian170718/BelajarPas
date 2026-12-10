@@ -272,6 +272,13 @@
       render();
       scrollTopSmooth();
     }
+    
+    function goToLanding() {
+      state.step = "landing";
+      state.quizError = "";
+      render();
+      scrollTopSmooth();
+    }
 
     function selectOption(questionId, style) {
       state.answers[questionId] = style;
@@ -516,6 +523,16 @@
 
       return `
         <div class="max-w-xl mx-auto bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-8 space-y-5 sm:space-y-6">
+          <div>
+            <button
+              type="button"
+              onclick="goToLanding()"
+              class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-500 hover:text-indigo-600 transition cursor-pointer"
+            >
+              ← Kembali ke Beranda
+            </button>
+          </div>
+
           <div class="space-y-2">
             <div class="flex flex-wrap justify-between items-center gap-2 text-xs font-medium text-slate-500">
               <span>Pertanyaan ${state.currentIndex + 1} dari ${QUESTIONS.length}</span>
